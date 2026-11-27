@@ -1,0 +1,116 @@
+# Variante AWS: la base de datos es EXTERNA (RDS). No hay servicio "db".
+# Requiere:  export DB_HOST=<endpoint de RDS>   y los secretos generados con preparar_secretos.py
+#   PUBLICAR=0.0.0.0:8080 docker compose -f mi_despliegue/compose.nube.yaml up -d --build
+name: nodo-ruta-nube
+
+x-endurecido: &endurecido
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "3"}
+
+x-app: &app
+  <<: *endurecido
+  build:
+    context: ./app_pg
+  image: nodo-ruta:pg
+  restart: unless-stopped
+  cap_drop: [ALL]
+  mem_limit: 128m
+  networks: [web]                  # necesita salida de red para llegar a RDS
+  secrets: [db_app_password]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).read()"]
+    interval: 5s
+    timeout: 4s
+    retries: 3
+    start_period: 5s
+
+services:
+  cargar:                          # un solo uso: crea el usuario de solo lectura y carga pedidos.json si la base es nueva
+    <<: *app
+    restart: "no"
+    command: ["python", "cargar.py"]
+    environment:
+      DB_HOST: ${DB_HOST:?Defina DB_HOST con el endpoint de RDS}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: nodo
+      DB_USER: nodo_admin
+      DB_PASSWORD_FILE: /run/secrets/db_admin_password
+      DB_APP_PASSWORD_FILE: /run/secrets/db_app_password
+      DB_SSLMODE: ${DB_SSLMODE:-require}
+      PEDIDOS_JSON: /data/pedidos.json
+    secrets: [db_admin_password, db_app_password]
+    volumes:
+      - type: bind
+        source: ../pedidos.json
+        target: /data/pedidos.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      disable: true
+
+  app1:
+    <<: *app
+    environment:
+      INSTANCE_ID: app1
+      DB_HOST: ${DB_HOST:?Defina DB_HOST con el endpoint de RDS}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: nodo
+      DB_USER: nodo_app
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+      DB_SSLMODE: ${DB_SSLMODE:-require}
+    depends_on:
+      cargar: {condition: service_completed_successfully}
+
+  app2:
+    <<: *app
+    environment:
+      INSTANCE_ID: app2
+      DB_HOST: ${DB_HOST:?Defina DB_HOST con el endpoint de RDS}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_NAME: nodo
+      DB_USER: nodo_app
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+      DB_SSLMODE: ${DB_SSLMODE:-require}
+    depends_on:
+      cargar: {condition: service_completed_successfully}
+
+  proxy:
+    <<: *endurecido
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
+    mem_limit: 64m
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    networks: [web]
+    ports:
+      - "${PUBLICAR:-127.0.0.1:8080}:80"   # en EC2: PUBLICAR=0.0.0.0:8080
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      app1: {condition: service_healthy}
+      app2: {condition: service_healthy}
+
+networks:
+  web: {}
+
+secrets:
+  db_admin_password:
+    file: ./secrets/db_admin_password.txt
+  db_app_password:
+    file: ./secrets/db_app_password.txt

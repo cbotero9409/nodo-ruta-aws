@@ -1,0 +1,153 @@
+{
+  "id": "I02",
+  "objetivo": "Detener app1 y consultar por app2",
+  "estado": "CUMPLE",
+  "segundos_en_detener": 10.84,
+  "instancias": [
+    "app2"
+  ],
+  "errores_observados": 0,
+  "nota": "El proxy reintenta en la otra instancia (proxy_next_upstream), por eso el cliente puede no ver errores.",
+  "consultas": [
+    {
+      "n": 1,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 63.6
+    },
+    {
+      "n": 2,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 1030.6
+    },
+    {
+      "n": 3,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.8
+    },
+    {
+      "n": 4,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.7
+    },
+    {
+      "n": 5,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.1
+    },
+    {
+      "n": 6,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 29.0
+    },
+    {
+      "n": 7,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 31.5
+    },
+    {
+      "n": 8,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.2
+    },
+    {
+      "n": 9,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.3
+    },
+    {
+      "n": 10,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.0
+    },
+    {
+      "n": 11,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 38.5
+    },
+    {
+      "n": 12,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.8
+    },
+    {
+      "n": 13,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.9
+    },
+    {
+      "n": 14,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 31.0
+    },
+    {
+      "n": 15,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.6
+    },
+    {
+      "n": 16,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 30.9
+    },
+    {
+      "n": 17,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 29.9
+    },
+    {
+      "n": 18,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 28.0
+    },
+    {
+      "n": 19,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.8
+    },
+    {
+      "n": 20,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.4
+    }
+  ]
+}

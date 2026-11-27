@@ -1,0 +1,10 @@
+{
+  "id": "I05",
+  "objetivo": "Alterar datos, ver 503, restaurar y comprobar contenido",
+  "estado": "CUMPLE",
+  "respaldo": "respaldos/pg_respaldo.sql",
+  "health_con_datos_corruptos": 503,
+  "pedidos_con_datos_corruptos": 502,
+  "segundos_de_restauracion_hasta_200_correcto": 3.18,
+  "nota": "Fallo de datos compartido: la 2.ª instancia no lo evita. /pedidos puede dar 502 (NGINX aparta ambas instancias tras el primer 503, fail_timeout=5s) y esa ventana alarga la recuperación visible."
+}

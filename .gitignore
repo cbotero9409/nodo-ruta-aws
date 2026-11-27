@@ -1,0 +1,9 @@
+# Nunca al repositorio
+mi_despliegue/secrets/
+respaldos/
+__pycache__/
+nube/.terraform/
+nube/*.tfstate
+nube/*.tfstate.*
+nube/mi_ip.auto.tfvars
+nube/crash.log

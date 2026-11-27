@@ -1,0 +1,8 @@
+Datos reales de AWS (us-east-2), tomados el 2026-11-27 antes del destroy
+EC2: t3.micro, Ubuntu 24.04 (ami-09cdee81def788c75), zona us-east-2b, disco 16 GB gp3 sin cifrar
+RDS: nodo-ruta, PostgreSQL 16.13, db.t3.micro, 20 GB gp2, una sola zona (MultiAZ=False), acceso publico=No, cifrado=Si, copias automaticas=1 dia
+Grupo nodo-ruta-ec2: entrada solo TCP 22 desde una IP /32 (la IP permitida cambio al probar con otra red); salida: todo
+Grupo nodo-ruta-rds: entrada solo TCP 5432 desde el grupo nodo-ruta-ec2
+Plan de cuenta: FREE, creditos restantes 159.91 USD
+Cost Explorer 25-27 nov: 0 USD (con retraso de ~24 h)
+Prueba de cambio de IP: sin permiso -> SSH sin respuesta; tras actualizar_ip.sh -> entra

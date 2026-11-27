@@ -1,0 +1,84 @@
+{
+  "id": "I01",
+  "objetivo": "Consultar por el acceso común y ver app1 y app2",
+  "estado": "CUMPLE",
+  "instancias": [
+    "app1",
+    "app2"
+  ],
+  "codigos": [
+    200
+  ],
+  "consultas": [
+    {
+      "n": 1,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.6
+    },
+    {
+      "n": 2,
+      "http": 200,
+      "instancia": "app1",
+      "version": "datos-v1",
+      "ms": 26.9
+    },
+    {
+      "n": 3,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.0
+    },
+    {
+      "n": 4,
+      "http": 200,
+      "instancia": "app1",
+      "version": "datos-v1",
+      "ms": 26.8
+    },
+    {
+      "n": 5,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 26.9
+    },
+    {
+      "n": 6,
+      "http": 200,
+      "instancia": "app1",
+      "version": "datos-v1",
+      "ms": 26.9
+    },
+    {
+      "n": 7,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 27.6
+    },
+    {
+      "n": 8,
+      "http": 200,
+      "instancia": "app1",
+      "version": "datos-v1",
+      "ms": 28.3
+    },
+    {
+      "n": 9,
+      "http": 200,
+      "instancia": "app2",
+      "version": "datos-v1",
+      "ms": 31.1
+    },
+    {
+      "n": 10,
+      "http": 200,
+      "instancia": "app1",
+      "version": "datos-v1",
+      "ms": 28.0
+    }
+  ]
+}

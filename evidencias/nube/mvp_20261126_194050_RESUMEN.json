@@ -1,0 +1,263 @@
+[
+  {
+    "id": "I01",
+    "objetivo": "Consultar por el acceso común y ver app1 y app2",
+    "estado": "CUMPLE",
+    "instancias": [
+      "app1",
+      "app2"
+    ],
+    "codigos": [
+      200
+    ],
+    "consultas": [
+      {
+        "n": 1,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.6
+      },
+      {
+        "n": 2,
+        "http": 200,
+        "instancia": "app1",
+        "version": "datos-v1",
+        "ms": 26.9
+      },
+      {
+        "n": 3,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.0
+      },
+      {
+        "n": 4,
+        "http": 200,
+        "instancia": "app1",
+        "version": "datos-v1",
+        "ms": 26.8
+      },
+      {
+        "n": 5,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 26.9
+      },
+      {
+        "n": 6,
+        "http": 200,
+        "instancia": "app1",
+        "version": "datos-v1",
+        "ms": 26.9
+      },
+      {
+        "n": 7,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.6
+      },
+      {
+        "n": 8,
+        "http": 200,
+        "instancia": "app1",
+        "version": "datos-v1",
+        "ms": 28.3
+      },
+      {
+        "n": 9,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 31.1
+      },
+      {
+        "n": 10,
+        "http": 200,
+        "instancia": "app1",
+        "version": "datos-v1",
+        "ms": 28.0
+      }
+    ]
+  },
+  {
+    "id": "I02",
+    "objetivo": "Detener app1 y consultar por app2",
+    "estado": "CUMPLE",
+    "segundos_en_detener": 10.84,
+    "instancias": [
+      "app2"
+    ],
+    "errores_observados": 0,
+    "nota": "El proxy reintenta en la otra instancia (proxy_next_upstream), por eso el cliente puede no ver errores.",
+    "consultas": [
+      {
+        "n": 1,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 63.6
+      },
+      {
+        "n": 2,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 1030.6
+      },
+      {
+        "n": 3,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.8
+      },
+      {
+        "n": 4,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.7
+      },
+      {
+        "n": 5,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.1
+      },
+      {
+        "n": 6,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 29.0
+      },
+      {
+        "n": 7,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 31.5
+      },
+      {
+        "n": 8,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.2
+      },
+      {
+        "n": 9,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.3
+      },
+      {
+        "n": 10,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.0
+      },
+      {
+        "n": 11,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 38.5
+      },
+      {
+        "n": 12,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.8
+      },
+      {
+        "n": 13,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.9
+      },
+      {
+        "n": 14,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 31.0
+      },
+      {
+        "n": 15,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.6
+      },
+      {
+        "n": 16,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 30.9
+      },
+      {
+        "n": 17,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 29.9
+      },
+      {
+        "n": 18,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 28.0
+      },
+      {
+        "n": 19,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.8
+      },
+      {
+        "n": 20,
+        "http": 200,
+        "instancia": "app2",
+        "version": "datos-v1",
+        "ms": 27.4
+      }
+    ]
+  },
+  {
+    "id": "I03",
+    "objetivo": "Recuperar app1 y ver ambas instancias",
+    "estado": "CUMPLE",
+    "segundos_hasta_ver_ambas": 6.46
+  },
+  {
+    "id": "I04",
+    "objetivo": "Recrear app1 y comprobar que conserva los datos externos",
+    "estado": "CUMPLE",
+    "segundos_hasta_ver_ambas": 6.26,
+    "version": "datos-v1",
+    "pedidos": 6
+  },
+  {
+    "id": "I05",
+    "objetivo": "Alterar datos, ver 503, restaurar y comprobar contenido",
+    "estado": "CUMPLE",
+    "respaldo": "respaldos/pg_respaldo.sql",
+    "health_con_datos_corruptos": 503,
+    "pedidos_con_datos_corruptos": 502,
+    "segundos_de_restauracion_hasta_200_correcto": 5.71,
+    "nota": "Fallo de datos compartido: la 2.ª instancia no lo evita. /pedidos puede dar 502 (NGINX aparta ambas instancias tras el primer 503, fail_timeout=5s) y esa ventana alarga la recuperación visible."
+  }
+]

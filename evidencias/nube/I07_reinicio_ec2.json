@@ -1,0 +1,11 @@
+{
+  "id": "I07",
+  "objetivo": "Reiniciar la EC2 y comprobar que el servicio vuelve solo y conserva los datos",
+  "estado": "CUMPLE",
+  "fecha": "2026-11-26T16:12:52",
+  "segundos_hasta_ssh": 32,
+  "segundos_hasta_3_contenedores_healthy": 38,
+  "intervencion_manual": false,
+  "ip_publica_sin_cambio": true,
+  "nota": "Reinicio (RebootInstances), no apagado: la IP pública no cambia. cargar no se reinicia (tarea de un solo uso)."
+}

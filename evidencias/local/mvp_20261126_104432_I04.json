@@ -1,0 +1,8 @@
+{
+  "id": "I04",
+  "objetivo": "Recrear app1 y comprobar que conserva los datos externos",
+  "estado": "CUMPLE",
+  "segundos_hasta_ver_ambas": 5.98,
+  "version": "datos-v1",
+  "pedidos": 6
+}

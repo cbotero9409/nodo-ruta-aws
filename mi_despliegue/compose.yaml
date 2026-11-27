@@ -1,0 +1,143 @@
+# MVP propio de Nodo Ruta (local) con PostgreSQL. Ejecutar desde la raíz del paquete:
+#   python mi_despliegue/preparar_secretos.py      (una sola vez)
+#   docker compose -f mi_despliegue/compose.yaml up -d --build
+name: nodo-ruta-mvp
+
+x-endurecido: &endurecido
+  read_only: true                  # sistema de archivos del contenedor inmutable
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  logging:
+    driver: json-file
+    options: {max-size: "5m", max-file: "3"}
+
+x-app: &app
+  <<: *endurecido
+  build:
+    context: ./app_pg
+  image: nodo-ruta:pg
+  restart: unless-stopped
+  cap_drop: [ALL]
+  mem_limit: 128m
+  networks: [web, datos]           # web: lo alcanza el proxy · datos: alcanza a PostgreSQL
+  secrets: [db_app_password]       # contraseña del usuario de SOLO LECTURA, fuera de la imagen
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3).read()"]
+    interval: 5s
+    timeout: 4s
+    retries: 3
+    start_period: 5s
+
+services:
+  db:
+    <<: *endurecido
+    image: postgres:17-alpine
+    restart: unless-stopped
+    mem_limit: 256m
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, FOWNER]   # lo mínimo que necesita el arranque de PostgreSQL
+    environment:
+      POSTGRES_USER: nodo_admin
+      POSTGRES_DB: nodo
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password, db_app_password]
+    volumes:
+      - pgdata:/var/lib/postgresql/data          # datos en un volumen: sobreviven a recrear el contenedor
+      - ./db/init:/docker-entrypoint-initdb.d:ro # crea el usuario de solo lectura (solo en la 1.ª creación)
+    tmpfs: [/tmp, /run/postgresql]
+    networks: [datos]              # sin puertos publicados en el host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodo_admin -d nodo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  cargar:                          # tarea de un solo uso: carga pedidos.json si la base es nueva
+    <<: *app
+    restart: "no"
+    command: ["python", "cargar.py"]
+    environment:
+      DB_HOST: db
+      DB_NAME: nodo
+      DB_USER: nodo_admin
+      DB_PASSWORD_FILE: /run/secrets/db_admin_password
+      PEDIDOS_JSON: /data/pedidos.json
+    secrets: [db_admin_password]
+    volumes:
+      - type: bind
+        source: ../pedidos.json
+        target: /data/pedidos.json
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [datos]
+    healthcheck:
+      disable: true
+    depends_on:
+      db: {condition: service_healthy}
+
+  app1:
+    <<: *app
+    environment:
+      INSTANCE_ID: app1
+      DB_HOST: db
+      DB_NAME: nodo
+      DB_USER: nodo_app
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+    depends_on:
+      db: {condition: service_healthy}
+      cargar: {condition: service_completed_successfully}
+
+  app2:
+    <<: *app
+    environment:
+      INSTANCE_ID: app2
+      DB_HOST: db
+      DB_NAME: nodo
+      DB_USER: nodo_app
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+    depends_on:
+      db: {condition: service_healthy}
+      cargar: {condition: service_completed_successfully}
+
+  proxy:
+    <<: *endurecido
+    image: nginx:1.28-alpine
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
+    mem_limit: 64m
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    networks: [web]                # el proxy NO ve la base de datos
+    ports:
+      - "${PUBLICAR:-127.0.0.1:8080}:80"   # ÚNICO puerto publicado. Por defecto solo loopback; en EC2: PUBLICAR=0.0.0.0:8080
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/nginx-health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+    depends_on:
+      app1: {condition: service_healthy}
+      app2: {condition: service_healthy}
+
+networks:
+  web: {}
+  datos:
+    internal: true                 # red sin salida a Internet ni al host
+
+volumes:
+  pgdata: {}
+
+secrets:
+  db_admin_password:
+    file: ./secrets/db_admin_password.txt
+  db_app_password:
+    file: ./secrets/db_app_password.txt
