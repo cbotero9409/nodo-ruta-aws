@@ -1,0 +1,55 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar Terraform, Compose y scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Terraform (formato y validación, sin credenciales de AWS)
+        working-directory: nube
+        run: |
+          terraform fmt -check
+          terraform init -backend=false -input=false
+          terraform validate
+      - name: Compose (sintaxis de los dos entornos)
+        run: |
+          python3 mi_despliegue/preparar_secretos.py
+          docker compose -f mi_despliegue/compose.yaml config -q
+          DB_HOST=ejemplo.local docker compose -f mi_despliegue/compose.nube.yaml config -q
+      - name: Scripts (sintaxis)
+        run: |
+          bash -n nube/desplegar.sh nube/actualizar_ip.sh
+          python3 -m compileall -q scripts mi_despliegue
+
+  pruebas-locales:
+    name: Pruebas locales I01-I05 e I04b
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Levantar el entorno local
+        run: |
+          python3 mi_despliegue/preparar_secretos.py
+          docker compose -f mi_despliegue/compose.yaml up -d --build --wait
+      - name: Ejecutar las pruebas
+        run: python3 mi_despliegue/probar.py
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-ci
+          path: evidencias/
+          if-no-files-found: ignore
+      - name: Registros si algo falló
+        if: failure()
+        run: docker compose -f mi_despliegue/compose.yaml logs --tail 50

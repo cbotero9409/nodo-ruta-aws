@@ -95,4 +95,4 @@ Recuperar datos: `python scripts/datos_pg.py restaurar` (usa `respaldos/pg_respa
 Ver el estado de los datos: `python scripts/datos_pg.py ver`.
 
 **Cuidado:** `docker compose down` conserva los datos (volumen). `docker compose down -v` **borra el volumen y todos los datos**; solo se recuperan desde `respaldos/`.
-Si el puerto 8080 está ocupado, detener el lanzador local o el compose de `ayuda_opcional`.
+Si el puerto 8080 está ocupado, detener lo que lo use (por ejemplo, otro compose).

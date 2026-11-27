@@ -1,13 +1,12 @@
-# Bitácora del equipo — Nodo Ruta (local y AWS)
+# Bitácora de pruebas — Nodo Ruta (local y AWS)
 
 ## Identificación y arquitectura
 
-Equipo e integrantes: [completar]
-Fecha y responsables de despliegue, pruebas y documentación: 21 de noviembre de 2026 · [completar responsables]
+Fechas: pruebas locales el 21–26 de noviembre de 2026; pruebas en AWS el 26–27 de noviembre de 2026
 Modalidad: **contenedores locales con PostgreSQL** y **despliegue en AWS** (1 EC2 + RDS, con Terraform; destruido al terminar)
 Punto de acceso e instancias: `http://127.0.0.1:8080` → NGINX → `app1` y `app2`
 Ubicación de datos y respaldos: PostgreSQL en el volumen Docker `nodo-ruta-mvp_pgdata` · respaldo vigente `pg_dump` en `respaldos/pg_respaldo.sql` con SHA-256; los anteriores se archivan en `respaldos/anteriores/`
-Ayudas utilizadas y cambios propios: se partió de `ayuda_opcional/`; cambios en `ARQUITECTURA.md` §2
+Decisiones de diseño: `ARQUITECTURA.md` §2
 Puntos únicos de fallo y mejora propuesta: `ARQUITECTURA.md` §3 y §4
 
 ## Resultados con PostgreSQL (última ejecución: `evidencias/local/mvp_20261126_104432_*.json`)
@@ -20,7 +19,7 @@ Puntos únicos de fallo y mejora propuesta: `ARQUITECTURA.md` §3 y §4
 | I04 | Recrear app1; datos conservados | **Cumple** | Ambas visibles a los ≈5,5 s; `datos-v1` y 6 pedidos idénticos al original |
 | I04b | Recrear PostgreSQL; datos conservados | **Cumple** | Datos correctos a los ≈0,5 s de terminar el comando (medido desde ahí). El log de la base indica que reutilizó el volumen |
 | I05 | Perder la tabla, ver el error, restaurar | **Cumple** | Con la tabla eliminada, `/health` y `/pedidos` dieron **502**; restauración y 200 con contenido correcto en ≈4,7 s |
-| I06 | Repetir con otro integrante | **No realizado** | Pendiente: otro integrante debe seguir `ARQUITECTURA.md` §6 |
+| I06 | Otra persona repite el despliegue | **No realizado** | Pendiente: otra persona debe seguir `LOCAL.md` o `nube/NUBE.md` |
 
 Comprobaciones adicionales hechas a mano (no están en `probar.py`):
 - `down` y `up` posteriores conservan los datos (volumen `pgdata`); el cargador detecta la base ya inicializada.
